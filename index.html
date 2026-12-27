@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recursive Structure Recognizer | PDA Lab</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-mark">Σ</div>
+      <div>
+        <h1>Recursive Structure Recognizer</h1>
+        <p>Pushdown Automata</p>
+      </div>
+      <span class="pill">V Sai Vignesh</span>
+    </header>
+    <main class="layout">
+      <section class="panel editor-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">INPUT</span>
+            <h2>Nested expression</h2>
+          </div>
+          <button id="clearBtn" class="ghost">Clear</button>
+        </div>
+        <textarea
+          id="expression"
+          spellcheck="false"
+          aria-label="Nested expression"
+          placeholder="Enter an expression, e.g. {[()]}"
+        >
+ {[()]}</textarea
+        >
+        <div class="actions">
+          <button id="runBtn" class="primary">Run PDA</button
+          ><button id="resetBtn" class="ghost">Reset trace</button>
+        </div>
+        <div class="test-section">
+          <h3>Test cases</h3>
+          <div id="tests" class="test-grid"></div>
+        </div>
+        <div id="result" class="result neutral">
+          <strong>Ready to run</strong
+          ><span>Enter an expression and start the simulation.</span>
+        </div>
+        <div class="stats">
+          <div><span>Transitions</span><b id="transitionCount">0</b></div>
+          <div><span>Push operations</span><b id="pushCount">0</b></div>
+          <div><span>Pop operations</span><b id="popCount">0</b></div>
+        </div>
+      </section>
+      <section class="panel trace-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">SIMULATION</span>
+            <h2>Execution trace</h2>
+          </div>
+          <span id="stepBadge" class="pill">Step 0 / 0</span>
+        </div>
+        <div class="trace-controls">
+          <button id="prevBtn" class="ghost" disabled>← Previous</button
+          ><button id="nextBtn" class="primary" disabled>Next →</button
+          ><button id="playBtn" class="ghost" disabled>▶ Play</button>
+        </div>
+        <div class="visuals">
+          <div class="viz-card">
+            <div class="viz-title">PDA state</div>
+            <div id="stateViz" class="state-viz">
+              <div class="state-circle active">q₀</div>
+              <small>Initial state</small>
+            </div>
+          </div>
+          <div class="viz-card">
+            <div class="viz-title">Input tape</div>
+            <div id="inputTape" class="input-tape"></div>
+            <small id="inputHint">Current symbol highlighted</small>
+          </div>
+          <div class="viz-card">
+            <div class="viz-title">Stack (top at top)</div>
+            <div id="stackViz" class="stack-viz">
+              <div class="stack-item bottom">⊥</div>
+            </div>
+            <small id="stackHint">Initial stack symbol</small>
+          </div>
+        </div>
+        <div class="transition-card">
+          <div class="viz-title">Transition applied</div>
+          <code id="transitionText">δ(q₀, ε, ⊥) → (q₀, ⊥)</code>
+          <p id="stepExplanation">
+            The PDA starts in q₀ with the bottom marker.
+          </p>
+        </div>
+        <div class="trace-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Read</th>
+                <th>State</th>
+                <th>Stack action</th>
+                <th>Explanation</th>
+              </tr>
+            </thead>
+            <tbody id="traceRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Deterministic PDA simulation · Acceptance by final state and empty stack
+      (excluding bottom marker)
+    </footer>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
